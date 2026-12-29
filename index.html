@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Ordinary | Cildini Tanı, İhtiyacını Keşfet</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    [hidden] { display: none !important; }
+
+    /* ===== Header / açılır menüler (hover + tıklama) ===== */
+    .header { position: relative; z-index: 500; }
+    .menu__oge--alt { position: relative; }
+    .menu__oge--alt > .acilir { z-index: 600; }
+    .menu__oge--alt.acik-menu > .acilir {
+      display: block !important; opacity: 1 !important; visibility: visible !important;
+      pointer-events: auto !important; transform: none !important;
+    }
+    .hero::before, .hero::after, .hero *::before, .hero *::after { pointer-events: none !important; }
+    .hero { position: relative; z-index: 1; }
+    .hero__metin { position: relative; z-index: 2; }
+
+    /* ===== Oturum Aç paneli ===== */
+    .oturum {
+      position: fixed !important; top: 0; left: 0; right: 0; bottom: 0; z-index: 10000;
+      display: none !important; justify-content: center; align-items: flex-start;
+      padding: 150px 16px 16px; background: rgba(0,0,0,.12);
+    }
+    .oturum.acik { display: flex !important; }
+    .oturum__kutu {
+      position: relative; width: 100%; max-width: 360px; background: #fff; color: #000;
+      padding: 28px 24px 22px; box-sizing: border-box; font-family: inherit;
+      box-shadow: 0 6px 24px rgba(0,0,0,.18); max-height: calc(100vh - 170px); overflow-y: auto;
+    }
+    .oturum__ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .oturum__baslik { margin: 0; font-size: 16px; font-weight: 400; letter-spacing: .3px; }
+    .oturum__x { background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: #000; padding: 4px 8px; }
+    .oturum__alan { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 26px; font-size: 14px; }
+    .oturum__alan input { flex: 1; min-width: 0; border: 0; border-bottom: 1px solid #000; outline: 0; font: inherit; padding: 4px 2px; background: transparent; }
+    .oturum__satir { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 12px; }
+    .oturum__onay { display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
+    .oturum__link { color: #000; text-decoration: none; font-size: 13px; }
+    .oturum__link:hover { text-decoration: underline; }
+    .oturum__ana-buton {
+      display: block; margin: 16px auto 18px; padding: 10px 26px; background: #8A8B6F; color: #000;
+      border: 1px solid #5E5F3F; font: inherit; font-size: 12px; cursor: pointer;
+    }
+    .oturum__ana-buton:hover { background: #5E5F3F; color: #fff; }
+    .oturum__veya { text-align: center; font-weight: 700; font-size: 14px; margin: 0 0 14px; }
+    .oturum__sosyal { display: block; width: 100%; border: 0; color: #fff; font: inherit; font-weight: 600; font-size: 15px; padding: 5px 0; margin-bottom: 10px; cursor: pointer; }
+    .oturum__sosyal--google { background: #000; }
+    .oturum__sosyal--facebook { background: #1E7FE0; }
+    .oturum__alt { text-align: center; font-size: 13px; margin: 16px 0 0; }
+    .oturum__alt a { color: #000; text-decoration: none; }
+    .oturum__alt a:hover { text-decoration: underline; }
+
+    /* ===== Çok Satanlar alt sayfası ===== */
+    .cs { padding: 40px 0 80px; background: #fff; color: #000; font-family: inherit; }
+    .cs__ic { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .cs__ust { display: flex; align-items: baseline; gap: 70px; margin-bottom: 28px; }
+    .cs__baslik { margin: 0; font-size: 30px; font-weight: 700; text-transform: uppercase; }
+    .cs__hepsi { color: #000; font-size: 16px; text-decoration: none; }
+    .cs__hepsi:hover { text-decoration: underline; }
+    .cs__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
+    .cs-kart { display: flex; flex-direction: column; text-align: center; }
+    .cs-kart__gorsel { position: relative; background: #E4DDD5; aspect-ratio: 3 / 4; overflow: hidden; margin-bottom: 26px; }
+    .cs-kart__gorsel img { position: absolute; height: auto; max-width: none !important; mix-blend-mode: multiply; display: block; }
+    .cs-kart__ad { font-size: 15px; font-weight: 400; margin: 0 0 14px; min-height: 40px; }
+    .cs-kart__alt { font-size: 12px; margin: 0 0 22px; min-height: 18px; }
+    .cs-kart__satir { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 8px; }
+    .cs-kart__yildiz { letter-spacing: 1px; font-size: 14px; }
+    .cs-kart__buton { display: block; width: 100%; padding: 9px 0; background: #96977F; color: #000; border: 0; font: inherit; font-size: 14px; cursor: pointer; margin-top: 4px; }
+    .cs-kart__buton:hover { background: #5E5F3F; color: #fff; }
+    .cs__sss { margin-top: 70px; }
+    .cs__sss h2 { font-size: 16px; font-weight: 700; margin: 0 0 14px; text-transform: uppercase; }
+    .cs__sss p { margin: 0; font-size: 15px; }
+    @media (max-width: 1100px) { .cs__grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px)  { .cs__grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } .cs__ust { gap: 24px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Duyuru çubuğu -->
+  <div class="duyuru">
+    <p>300 TL ve üzeri siparişlerde ücretsiz kargo</p>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__ic">
+      <a href="#" class="header__logo" data-ana>
+        <img src="images/logo.png" alt="The Ordinary" width="150" style="height:auto">
+      </a>
+
+      <nav class="menu" aria-label="Ana menü">
+        <ul class="menu__liste">
+
+          <li class="menu__oge menu__oge--alt">
+            <a href="#" class="menu__link">Ürünler</a>
+            <ul class="acilir">
+              <li><a href="#" data-urunler>Cilt Bakım Ürünleri</a></li>
+              <li><a href="#" data-urunler>Saç Bakım Ürünleri</a></li>
+              <li><a href="#" data-urunler>Asitler ve Peelingler</a></li>
+              <li><a href="#" data-urunler>Serumlar</a></li>
+              <li><a href="#" data-urunler>Temizleyiciler</a></li>
+            </ul>
+          </li>
+
+          <li class="menu__oge menu__oge--alt">
+            <a href="#" class="menu__link">Cilt Bakımı</a>
+            <ul class="acilir">
+              <li><a href="#" data-urunler>Çok Satanlar</a></li>
+              <li><a href="#" data-urunler>Yüz Bakım Setleri</a></li>
+              <li><a href="#" data-urunler>Yüz Bakım Ürünleri</a></li>
+              <li><a href="#" data-urunler>Yüz Maskesi</a></li>
+              <li><a href="#" data-urunler>Güneş Kremleri</a></li>
+              <li><a href="#" data-urunler>Temizleyici ve Arındırıcılar</a></li>
+              <li><a href="#" data-urunler>Erkek Bakım</a></li>
+              <li><a href="#" data-urunler>Mini Boy &amp; Seyahat Boy</a></li>
+            </ul>
+          </li>
+
+          <li class="menu__oge menu__oge--alt">
+            <a href="#" class="menu__link">Setler</a>
+            <ul class="acilir">
+              <li><a href="#" data-urunler>Temel Günlük Bakım Seti</a></li>
+              <li><a href="#" data-urunler>Akne Karşıtı Set</a></li>
+              <li><a href="#" data-urunler>Leke Karşıtı Set</a></li>
+              <li><a href="#" data-urunler>Yaşlanma Karşıtı Set</a></li>
+            </ul>
+          </li>
+
+          <li class="menu__oge"><a href="#" class="menu__link" data-ana>Hakkımızda</a></li>
+        </ul>
+      </nav>
+
+      <div class="ikonlar">
+        <a href="#" aria-label="Ara"><img src="images/ara.jpg" alt="" width="28" height="28"></a>
+        <a href="#" aria-label="Sepet">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 7H6"/>
+            <circle cx="9.5" cy="19.5" r="1.3"/>
+            <circle cx="17" cy="19.5" r="1.3"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Hesap" data-oturum-ac><img src="images/hesap.jpg" alt="" width="28" height="28"></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ GİRİŞ / ANA SAYFA ============ -->
+  <main id="sayfa-ana">
+    <section class="hero">
+      <div class="container hero__ic">
+        <div class="hero__metin">
+          <p class="hero__ust"><strong>Klinik formüller.</strong> Samimi sonuçlar</p>
+          <h1 class="hero__baslik">Cildini tanı.<br>İhtiyacını keşfet.</h1>
+          <p class="hero__aciklama">
+            Yüksek kaliteli içerikler.<br>
+            Dürüst fiyatlar.<br>
+            Karmaşık olamayan cilt bakımı.
+          </p>
+          <a href="#" class="buton" data-urunler>Ürünleri Keşfet</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ALT SAYFA 2: ÇOK SATANLAR ============ -->
+  <main id="sayfa-urunler" class="cs" hidden>
+    <div class="cs__ic">
+      <div class="cs__ust">
+        <h1 class="cs__baslik">Çok Satanlar</h1>
+        <a href="#" class="cs__hepsi">Tümünü Gör</a>
+      </div>
+
+      <div class="cs__grid">
+
+        <article class="cs-kart">
+          <div class="cs-kart__gorsel"><img src="images/figma_ordinary_3.png" alt="Glikolik Asit %7 Peeling Etkili Tonik" style="width:180.89%;left:-16.34%;top:-47.78%"></div>
+          <h2 class="cs-kart__ad">Glikolik Asit %7 Peeling Etkili Tonik</h2>
+          <p class="cs-kart__alt">Doku ve Ton Eşitleme Parlaklık</p>
+          <div class="cs-kart__satir"><span class="cs-kart__yildiz" aria-label="5 üzerinden 4 yıldız">★★★★☆</span><span>4,1 (578)</span></div>
+          <div class="cs-kart__satir"><span>__,__ TR</span><span>100 ml</span></div>
+          <button type="button" class="cs-kart__buton">Sepete Ekle</button>
+        </article>
+
+        <article class="cs-kart">
+          <div class="cs-kart__gorsel"><img src="images/figma_ordinary_2.png" alt="Çoklu Peptit + Bakır Peptitler %1 Serum" style="width:204.14%;left:-59.25%;top:-55.57%"></div>
+          <h2 class="cs-kart__ad">Çoklu Peptit + Bakır Peptitler %1 Serum</h2>
+          <p class="cs-kart__alt">İleri Yaşlanma Belirtileri İçin</p>
+          <div class="cs-kart__satir"><span class="cs-kart__yildiz" aria-label="5 üzerinden 4 yıldız">★★★★☆</span><span>4,1 (578)</span></div>
+          <div class="cs-kart__satir"><span>__,__ TR</span><span>30 ml</span></div>
+          <button type="button" class="cs-kart__buton">Sepete Ekle</button>
+        </article>
+
+        <article class="cs-kart">
+          <div class="cs-kart__gorsel"><img src="images/Rectangle_25.png" alt="Doğal Nemlendirici Faktörler + Hyaluronik Asit" style="width:187.75%;left:-55.34%;top:-49.66%"></div>
+          <h2 class="cs-kart__ad">Doğal Nemlendirici Faktörler + Hyaluronik Asit</h2>
+          <p class="cs-kart__alt">Cilt Bariyerini Destekler</p>
+          <div class="cs-kart__satir"><span class="cs-kart__yildiz" aria-label="5 üzerinden 4 yıldız">★★★★☆</span><span>4,1 (578)</span></div>
+          <div class="cs-kart__satir"><span>__,__ TR</span><span>30 ml</span></div>
+          <button type="button" class="cs-kart__buton">Sepete Ekle</button>
+        </article>
+
+        <article class="cs-kart">
+          <div class="cs-kart__gorsel"><img src="images/figma_ordinary_4.png" alt="Tatil Paketi" style="width:170.36%;left:-58.59%;top:-75.78%"></div>
+          <h2 class="cs-kart__ad">Tatil Paketi</h2>
+          <p class="cs-kart__alt">4 DECİEM Favorisi</p>
+          <div class="cs-kart__satir"><span class="cs-kart__yildiz" aria-label="5 üzerinden 4 yıldız">★★★★☆</span><span>4,1 (578)</span></div>
+          <div class="cs-kart__satir"><span>__,__ TR</span><span></span></div>
+          <button type="button" class="cs-kart__buton">Sepete Ekle</button>
+        </article>
+
+        <article class="cs-kart">
+          <div class="cs-kart__gorsel"><img src="images/figma_ordinary_5.png" alt="Hyaluronik Asit %2 + B5 (Seramidlerle birlikte)" style="width:319.74%;left:-213.58%;top:-54.84%"></div>
+          <h2 class="cs-kart__ad">Hyaluronik Asit %2 + B5 (Seramidlerle birlikte)</h2>
+          <p class="cs-kart__alt">Dolgunlaştırır, Pürüssüzleştirir</p>
+          <div class="cs-kart__satir"><span class="cs-kart__yildiz" aria-label="5 üzerinden 4 yıldız">★★★★☆</span><span>4,1 (578)</span></div>
+          <div class="cs-kart__satir"><span>__,__ TR</span><span>30 ml</span></div>
+          <button type="button" class="cs-kart__buton">Sepete Ekle</button>
+        </article>
+
+      </div>
+
+      <section class="cs__sss">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <p>Nereden başlayacağınızdan emin değil misiniz? İşte bazı yaygın cilt sorunları.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ HESAP: OTURUM AÇ PANELİ ============ -->
+  <div class="oturum" id="oturum" aria-hidden="true">
+    <div class="oturum__kutu" role="dialog" aria-modal="true" aria-labelledby="oturum-baslik">
+      <div class="oturum__ust">
+        <h2 class="oturum__baslik" id="oturum-baslik">OTURUM AÇ</h2>
+        <button type="button" class="oturum__x" data-oturum-kapat aria-label="Kapat">X</button>
+      </div>
+
+      <label class="oturum__alan"><span>E-POSTA</span><input type="email" autocomplete="email"></label>
+      <label class="oturum__alan"><span>ŞİFRE</span><input type="password" autocomplete="current-password"></label>
+
+      <div class="oturum__satir">
+        <label class="oturum__onay"><input type="checkbox"> Oturumu Açık Tut</label>
+        <a href="#" class="oturum__link" data-bos>Şifreyi Sıfırla</a>
+      </div>
+      <div class="oturum__satir">
+        <label class="oturum__onay"><input type="checkbox"> Kullanım Şartlarını Kabul Ediyorum.</label>
+      </div>
+
+      <button type="button" class="oturum__ana-buton" id="oturum-buton">OTURUM AÇ</button>
+
+      <p class="oturum__veya">VEYA HIZLI KAYIT</p>
+      <button type="button" class="oturum__sosyal oturum__sosyal--google">Google İle Devam Edin</button>
+      <button type="button" class="oturum__sosyal oturum__sosyal--facebook">Facebook İle Devam Edin</button>
+
+      <p class="oturum__alt" id="oturum-alt">HESABIN YOK MU ? <a href="#" id="oturum-gecis">KAYIT OL</a></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var ana = document.getElementById('sayfa-ana');
+      var urunler = document.getElementById('sayfa-urunler');
+      var oturum = document.getElementById('oturum');
+      var menuler = document.querySelectorAll('.menu__oge--alt');
+      var kayitModu = false;
+
+      function menuleriKapat() {
+        menuler.forEach(function (m) { m.classList.remove('acik-menu'); });
+      }
+      function oturumKapat() {
+        oturum.classList.remove('acik');
+        oturum.setAttribute('aria-hidden', 'true');
+      }
+      function oturumAc() {
+        menuleriKapat();
+        oturum.classList.add('acik');
+        oturum.setAttribute('aria-hidden', 'false');
+      }
+      function urunlerAc() {
+        menuleriKapat(); oturumKapat();
+        ana.hidden = true; urunler.hidden = false;
+        window.scrollTo(0, 0);
+      }
+      function anaAc() {
+        menuleriKapat(); oturumKapat();
+        urunler.hidden = true; ana.hidden = false;
+        window.scrollTo(0, 0);
+      }
+      function modAyarla(kayit) {
+        kayitModu = kayit;
+        document.getElementById('oturum-baslik').textContent = kayit ? 'KAYIT OL' : 'OTURUM AÇ';
+        document.getElementById('oturum-buton').textContent = kayit ? 'KAYIT OL' : 'OTURUM AÇ';
+        document.getElementById('oturum-alt').innerHTML = kayit
+          ? 'ZATEN HESABIN VAR MI ? <a href="#" id="oturum-gecis">OTURUM AÇ</a>'
+          : 'HESABIN YOK MU ? <a href="#" id="oturum-gecis">KAYIT OL</a>';
+      }
+
+      document.addEventListener('click', function (e) {
+        var t;
+
+        if (e.target.closest('#oturum-gecis')) { e.preventDefault(); modAyarla(!kayitModu); return; }
+        if (e.target.closest('[data-oturum-kapat]')) { e.preventDefault(); oturumKapat(); return; }
+        if (e.target === oturum) { oturumKapat(); return; }          // boşluğa tıklayınca kapat
+        if (e.target.closest('[data-oturum-ac]')) { e.preventDefault(); oturumAc(); return; }
+        if (e.target.closest('[data-urunler]')) { e.preventDefault(); urunlerAc(); return; }
+        if (e.target.closest('[data-ana]')) { e.preventDefault(); anaAc(); return; }
+        if (e.target.closest('[data-bos]')) { e.preventDefault(); return; }
+
+        // Açılır menü başlıkları (Ürünler / Cilt Bakımı / Setler): tıklayınca aç-kapat
+        if ((t = e.target.closest('.menu__oge--alt > .menu__link'))) {
+          e.preventDefault();
+          var li = t.parentElement, acikti = li.classList.contains('acik-menu');
+          menuleriKapat();
+          if (!acikti) li.classList.add('acik-menu');
+          return;
+        }
+        if (!e.target.closest('.menu__oge--alt')) { menuleriKapat(); }
+        if (e.target.closest('.cs__hepsi')) { e.preventDefault(); }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { oturumKapat(); menuleriKapat(); }
+      });
+    })();
+  </script>
+
+</body>
+</html>
